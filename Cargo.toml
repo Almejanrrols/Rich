@@ -1,0 +1,18 @@
+[package]
+name = "rich"
+version = "1.0.0"
+edition = "2021"
+description = "Empaqueta varios PNG con transparencia en un único archivo .ico multi-resolución."
+publish = false
+build = "build.rs"
+
+[[bin]]
+name = "rich"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar target GNU de Rust
+        run: rustup target add x86_64-pc-windows-gnu
+
+      - name: Pruebas y compilación release
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+
+      - name: Publicar Rich.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rich-windows-x64
+          path: dist/Rich.exe
